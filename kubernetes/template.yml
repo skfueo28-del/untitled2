@@ -1,0 +1,228 @@
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: BoundedContext196
+  labels:
+    app: BoundedContext196
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: BoundedContext196
+  template:
+    metadata:
+      labels:
+        app: BoundedContext196
+    spec:
+      containers:
+        - name: BoundedContext196
+          image: username/BoundedContext196:latest
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: '/actuator/health'
+              port: 8080
+            initialDelaySeconds: 10
+            timeoutSeconds: 2
+            periodSeconds: 5
+            failureThreshold: 10
+          livenessProbe:
+            httpGet:
+              path: '/actuator/health'
+              port: 8080
+            initialDelaySeconds: 120
+            timeoutSeconds: 2
+            periodSeconds: 5
+            failureThreshold: 5
+
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: BoundedContext675
+  labels:
+    app: BoundedContext675
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: BoundedContext675
+  template:
+    metadata:
+      labels:
+        app: BoundedContext675
+    spec:
+      containers:
+        - name: BoundedContext675
+          image: username/BoundedContext675:latest
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: '/actuator/health'
+              port: 8080
+            initialDelaySeconds: 10
+            timeoutSeconds: 2
+            periodSeconds: 5
+            failureThreshold: 10
+          livenessProbe:
+            httpGet:
+              path: '/actuator/health'
+              port: 8080
+            initialDelaySeconds: 120
+            timeoutSeconds: 2
+            periodSeconds: 5
+            failureThreshold: 5
+
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: BoundedContext805
+  labels:
+    app: BoundedContext805
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: BoundedContext805
+  template:
+    metadata:
+      labels:
+        app: BoundedContext805
+    spec:
+      containers:
+        - name: BoundedContext805
+          image: username/BoundedContext805:latest
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: '/actuator/health'
+              port: 8080
+            initialDelaySeconds: 10
+            timeoutSeconds: 2
+            periodSeconds: 5
+            failureThreshold: 10
+          livenessProbe:
+            httpGet:
+              path: '/actuator/health'
+              port: 8080
+            initialDelaySeconds: 120
+            timeoutSeconds: 2
+            periodSeconds: 5
+            failureThreshold: 5
+
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: BoundedContext1250
+  labels:
+    app: BoundedContext1250
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: BoundedContext1250
+  template:
+    metadata:
+      labels:
+        app: BoundedContext1250
+    spec:
+      containers:
+        - name: BoundedContext1250
+          image: username/BoundedContext1250:latest
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: '/actuator/health'
+              port: 8080
+            initialDelaySeconds: 10
+            timeoutSeconds: 2
+            periodSeconds: 5
+            failureThreshold: 10
+          livenessProbe:
+            httpGet:
+              path: '/actuator/health'
+              port: 8080
+            initialDelaySeconds: 120
+            timeoutSeconds: 2
+            periodSeconds: 5
+            failureThreshold: 5
+
+
+---
+
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: BoundedContext196
+  labels:
+    app: BoundedContext196
+spec:
+  ports:
+    - port: 8080
+      targetPort: 8080
+  selector:
+    app: BoundedContext196
+
+
+---
+
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: BoundedContext675
+  labels:
+    app: BoundedContext675
+spec:
+  ports:
+    - port: 8080
+      targetPort: 8080
+  selector:
+    app: BoundedContext675
+
+
+---
+
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: BoundedContext805
+  labels:
+    app: BoundedContext805
+spec:
+  ports:
+    - port: 8080
+      targetPort: 8080
+  selector:
+    app: BoundedContext805
+
+
+---
+
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: BoundedContext1250
+  labels:
+    app: BoundedContext1250
+spec:
+  ports:
+    - port: 8080
+      targetPort: 8080
+  selector:
+    app: BoundedContext1250
+
